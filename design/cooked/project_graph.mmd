@@ -1,5 +1,5 @@
 classDiagram
-direction TD
+direction LR
 
 %% file: personal_scheduler/__init__.py
 class personal_scheduler___init___py {
@@ -11,6 +11,10 @@ class personal_scheduler_agents_py {
     +refine()
     +SchedulePlanner()
     +plan()
+    +LLMConstraintRefiner()
+    +refine()
+    +LLMSchedulePlanner()
+    +plan()
     +HeuristicConstraintRefiner()
     +refine()
     +HeuristicSchedulePlanner()
@@ -21,6 +25,15 @@ class personal_scheduler_agents_py {
 class personal_scheduler_cli_py {
     +build_parser()
     +main()
+}
+
+%% file: personal_scheduler/config.py
+class personal_scheduler_config_py {
+    +ConfigError()
+    +LLMSettings()
+    +_parse_scalar()
+    +parse_simple_yaml()
+    +load_llm_settings()
 }
 
 %% file: personal_scheduler/infrastructure.py
@@ -45,6 +58,24 @@ class personal_scheduler_infrastructure_py {
     +recent_plans()
     +list_plan_paths()
     +read_plan()
+}
+
+%% file: personal_scheduler/llm.py
+class personal_scheduler_llm_py {
+    +LLMError()
+    +LLMClient()
+    +generate()
+    +HttpTransport()
+    +post_json()
+    +UrlLibTransport()
+    +post_json()
+    +OpenAICompatibleClient()
+    +generate()
+    +GeminiCompatibleClient()
+    +generate()
+    +build_llm_client()
+    +_extract_openai_text()
+    +_extract_gemini_text()
 }
 
 %% file: personal_scheduler/models.py
@@ -99,10 +130,14 @@ class personal_scheduler_services_py {
 class personal_scheduler_templates_py {
 }
 
+personal_scheduler_agents_py --> personal_scheduler_llm_py : call generate()
 personal_scheduler_cli_py --> personal_scheduler_models_py : call AppPaths()
 personal_scheduler_cli_py --> personal_scheduler_services_py : call BootstrapService(), ConfigService(), HistoryService(), InitializationWizard(), PlanService(), ensure_initialized(), run()
 personal_scheduler_cli_py --> personal_scheduler_infrastructure_py : call ConsoleIO(), LocalFileStore(), LocalHistoryStore(), SubprocessEditor(), SystemClock(), VimLongTextInput()
-personal_scheduler_cli_py --> personal_scheduler_agents_py : call HeuristicConstraintRefiner(), HeuristicSchedulePlanner()
+personal_scheduler_cli_py --> personal_scheduler_agents_py : call HeuristicConstraintRefiner(), HeuristicSchedulePlanner(), LLMConstraintRefiner(), LLMSchedulePlanner()
+personal_scheduler_cli_py --> personal_scheduler_llm_py : call build_llm_client()
+personal_scheduler_cli_py --> personal_scheduler_config_py : call load_llm_settings()
+personal_scheduler_cli_py --> personal_scheduler_ports_py : call print(), read_text()
 personal_scheduler_infrastructure_py --> personal_scheduler_ports_py : call exists(), input(), list_plan_paths(), mkdir(), open(), print(), read_text(), today(), write_text()
 personal_scheduler_infrastructure_py --> personal_scheduler_models_py : call plan_file()
 personal_scheduler_infrastructure_py --> personal_scheduler_services_py : call run()
