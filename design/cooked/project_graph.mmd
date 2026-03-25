@@ -1,0 +1,110 @@
+classDiagram
+direction TD
+
+%% file: personal_scheduler/__init__.py
+class personal_scheduler___init___py {
+}
+
+%% file: personal_scheduler/agents.py
+class personal_scheduler_agents_py {
+    +ConstraintRefiner()
+    +refine()
+    +SchedulePlanner()
+    +plan()
+    +HeuristicConstraintRefiner()
+    +refine()
+    +HeuristicSchedulePlanner()
+    +plan()
+}
+
+%% file: personal_scheduler/cli.py
+class personal_scheduler_cli_py {
+    +build_parser()
+    +main()
+}
+
+%% file: personal_scheduler/infrastructure.py
+class personal_scheduler_infrastructure_py {
+    +ConsoleIO()
+    +print()
+    +input()
+    +SubprocessEditor()
+    +open()
+    +LocalFileStore()
+    +exists()
+    +mkdir()
+    +write_if_missing()
+    +read_text()
+    +write_text()
+    +SystemClock()
+    +today()
+    +VimLongTextInput()
+    +collect()
+    +LocalHistoryStore()
+    +save_plan()
+    +recent_plans()
+    +list_plan_paths()
+    +read_plan()
+}
+
+%% file: personal_scheduler/models.py
+class personal_scheduler_models_py {
+    +AppPaths()
+    +config_file()
+    +constraints_file()
+    +history_dir()
+    +plan_file()
+}
+
+%% file: personal_scheduler/ports.py
+class personal_scheduler_ports_py {
+    +IO()
+    +print()
+    +input()
+    +Editor()
+    +open()
+    +FileStore()
+    +exists()
+    +mkdir()
+    +write_if_missing()
+    +read_text()
+    +write_text()
+    +Clock()
+    +today()
+    +LongTextInput()
+    +collect()
+    +HistoryStore()
+    +save_plan()
+    +recent_plans()
+    +list_plan_paths()
+    +read_plan()
+}
+
+%% file: personal_scheduler/services.py
+class personal_scheduler_services_py {
+    +InitializationWizard()
+    +run()
+    +BootstrapService()
+    +ensure_initialized()
+    +ConfigService()
+    +run()
+    +PlanService()
+    +run()
+    +_collect_today_note()
+    +HistoryService()
+    +run()
+}
+
+%% file: personal_scheduler/templates.py
+class personal_scheduler_templates_py {
+}
+
+personal_scheduler_cli_py --> personal_scheduler_models_py : call AppPaths()
+personal_scheduler_cli_py --> personal_scheduler_services_py : call BootstrapService(), ConfigService(), HistoryService(), InitializationWizard(), PlanService(), ensure_initialized(), run()
+personal_scheduler_cli_py --> personal_scheduler_infrastructure_py : call ConsoleIO(), LocalFileStore(), LocalHistoryStore(), SubprocessEditor(), SystemClock(), VimLongTextInput()
+personal_scheduler_cli_py --> personal_scheduler_agents_py : call HeuristicConstraintRefiner(), HeuristicSchedulePlanner()
+personal_scheduler_infrastructure_py --> personal_scheduler_ports_py : call exists(), input(), list_plan_paths(), mkdir(), open(), print(), read_text(), today(), write_text()
+personal_scheduler_infrastructure_py --> personal_scheduler_models_py : call plan_file()
+personal_scheduler_infrastructure_py --> personal_scheduler_services_py : call run()
+personal_scheduler_services_py --> personal_scheduler_ports_py : call collect(), exists(), input(), list_plan_paths(), mkdir(), open(), print(), read_plan(), read_text(), recent_plans(), save_plan(), today(), write_if_missing()
+personal_scheduler_services_py --> personal_scheduler_agents_py : call plan(), refine()

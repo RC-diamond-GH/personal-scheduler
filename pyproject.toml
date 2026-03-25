@@ -1,0 +1,18 @@
+[project]
+name = "personal-scheduler"
+version = "0.1.0"
+description = "使用gantt规划你的一天"
+authors = [
+    {name = "RC-diamond-GH"}
+]
+requires-python = ">=3.13"
+dependencies = [
+]
+
+[project.scripts]
+psched = "personal_scheduler.cli:main"
+
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"

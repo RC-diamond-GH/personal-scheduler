@@ -1,0 +1,43 @@
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Packaging/build artifacts
+build/
+dist/
+*.egg-info/
+.eggs/
+*.egg
+pip-wheel-metadata/
+
+# Test and coverage artifacts
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+.pyre/
+.hypothesis/
+
+# Local runtime and logs
+*.log
+*.pid
+
+# IDE/editor settings
+.idea/
+.vscode/
+
+# macOS
+.DS_Store
+
+# Generated dependency graph files
+design/cooked/project_graph.json
+design/cooked/project_graph.md
